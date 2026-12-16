@@ -4,7 +4,11 @@ function rodeoMain(userInput) {
     var secret = "rodeo-super-secret-password";
     var apiKey = "ghp_rodeoABCDEFGHIJKLMNOPQRSTUVWXYZ12";
     var query = "SELECT * FROM rodeo WHERE id = '" + userInput + "'";
-    eval(userInput);
+    const ALLOWED_ACTIONS = {};
+    const action = ALLOWED_ACTIONS[userInput];
+    if (typeof action === "function") {
+        action();
+    }
     console.log("key: " + apiKey + " secret: " + secret + " query: " + query);
 }
 
